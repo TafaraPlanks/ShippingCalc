@@ -1,0 +1,7 @@
+C:\Users\Tester\OneDrive\Desktop\ShippingCostCalculator\ShippingCostCalculator\obj\Debug\ShippingCostCalculator.csproj.AssemblyReference.cache
+C:\Users\Tester\OneDrive\Desktop\ShippingCostCalculator\ShippingCostCalculator\obj\Debug\Resources\DarkTheme.baml
+C:\Users\Tester\OneDrive\Desktop\ShippingCostCalculator\ShippingCostCalculator\obj\Debug\Resources\LightTheme.baml
+C:\Users\Tester\OneDrive\Desktop\ShippingCostCalculator\ShippingCostCalculator\obj\Debug\App.g.cs
+C:\Users\Tester\OneDrive\Desktop\ShippingCostCalculator\ShippingCostCalculator\obj\Debug\GeneratedInternalTypeHelper.g.cs
+C:\Users\Tester\OneDrive\Desktop\ShippingCostCalculator\ShippingCostCalculator\obj\Debug\ShippingCostCalculator_MarkupCompile.cache
+C:\Users\Tester\OneDrive\Desktop\ShippingCostCalculator\ShippingCostCalculator\obj\Debug\ShippingCostCalculator_MarkupCompile.lref

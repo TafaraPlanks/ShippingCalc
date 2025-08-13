@@ -1,0 +1,148 @@
+﻿<Window x:Class="ShippingCostCalculator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ShippingCostCalculator"
+        xmlns:vm="clr-namespace:ShippingCostCalculator.ViewModels"
+        xmlns:conv="clr-namespace:ShippingCostCalculator.Converters"
+        mc:Ignorable="d"
+        Title="Shipping Cost Calculator" 
+        Height="600" 
+        Width="800"
+        MinHeight="500"
+        MinWidth="700"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.DataContext>
+        <vm:MainViewModel />
+    </Window.DataContext>
+
+    <Window.Resources>
+        <conv:BooleanToThemeConverter x:Key="ThemeConverter" />
+
+        <Style TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,0,0,5" />
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Margin" Value="0,0,0,10" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Padding" Value="5" />
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Margin" Value="0,0,0,10" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Padding" Value="5" />
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="Margin" Value="5" />
+            <Setter Property="Padding" Value="10,5" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Background" Value="#1E3A8A" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+
+        <Style TargetType="Border">
+            <Setter Property="CornerRadius" Value="5" />
+            <Setter Property="Background" Value="#F0F0F0" />
+            <Setter Property="Padding" Value="10" />
+            <Setter Property="Margin" Value="10" />
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#1E3A8A">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <TextBlock Text="Shipping Cost Calculator" 
+                           Foreground="White"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           Margin="10"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Input Section -->
+            <Border Grid.Column="0">
+                <StackPanel>
+                    <TextBlock Text="Distance (km):" />
+                    <TextBox Text="{Binding Distance, UpdateSourceTrigger=PropertyChanged, StringFormat=N2}"
+                             ToolTip="Enter the distance in kilometers"/>
+
+                    <TextBlock Text="Truck Type:" />
+                    <ComboBox SelectedValue="{Binding TruckType}"
+                              ToolTip="Select the type of truck">
+                        <ComboBoxItem Content="Standard" 
+                                     Tag="{x:Static local:TruckType.Standard}"/>
+                        <ComboBoxItem Content="Refrigerated" 
+                                     Tag="{x:Static local:TruckType.Refrigerated}"/>
+                    </ComboBox>
+
+                    <TextBlock Text="Cargo Weight (kg):" />
+                    <TextBox Text="{Binding CargoWeight, UpdateSourceTrigger=PropertyChanged, StringFormat=N2}"
+                             ToolTip="Enter the cargo weight in kilograms"/>
+
+                    <TextBlock Text="Diesel Price (per liter):" />
+                    <TextBox Text="{Binding DieselPrice, UpdateSourceTrigger=PropertyChanged, StringFormat=C2}"
+                             ToolTip="Enter the current diesel price per liter"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20">
+                        <Button Content="Reset" 
+                                Command="{Binding ResetCommand}"
+                                ToolTip="Reset all inputs to default values"/>
+                        <Button Content="{Binding IsDarkTheme, Converter={StaticResource ThemeConverter}, ConverterParameter=Theme} Theme" 
+                                Command="{Binding ToggleThemeCommand}"
+                                ToolTip="Toggle between light and dark theme"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Results Section -->
+            <Border Grid.Column="1">
+                <StackPanel>
+                    <TextBlock Text="Cost Breakdown:" 
+                               FontWeight="Bold"
+                               FontSize="16"/>
+
+                    <StackPanel Margin="20,10">
+                        <TextBlock Text="{Binding CalculationResults.FuelCost, StringFormat='Fuel Cost: {0:C2}'}"/>
+                        <TextBlock Text="{Binding CalculationResults.BaseCost, StringFormat='Base Cost: {0:C2}'}"/>
+                        <TextBlock Text="{Binding CalculationResults.Surcharge, StringFormat='Refrigerated Surcharge: {0:C2}'}"
+                                   Visibility="{Binding TruckType, Converter={StaticResource ResourceKey=BooleanToVisibilityConverter}, ConverterParameter={x:Static local:TruckType.Refrigerated}}"/>
+                    </StackPanel>
+
+                    <Border Background="#F97316" CornerRadius="5" Margin="0,20" Padding="10">
+                        <TextBlock Text="{Binding CalculationResults.TotalCost, StringFormat='Total Estimated Cost: {0:C2}'}"
+                                   FontSize="24"
+                                   FontWeight="Bold"
+                                   HorizontalAlignment="Center"
+                                   Foreground="White"/>
+                    </Border>
+
+                    <TextBlock Text="* Calculations update in real-time as you type"
+                               FontStyle="Italic"
+                               Margin="0,20,0,0"
+                               HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
